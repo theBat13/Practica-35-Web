@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Segundos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+        h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #6f42c1;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #59339d;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .error {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Conversor de Tiempo</h2>
+    
+    <label for="segundos">Total de segundos:</label>
+    <input type="number" id="segundos" placeholder="Ej: 3661" min="0" required>
+    
+    <button onclick="convertirTiempo()">Convertir</button>
+    
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function convertirTiempo() {
+        let totalSegundos = parseInt(document.getElementById('segundos').value, 10);
+        let resultadoDiv = document.getElementById('resultado');
+
+        if (isNaN(totalSegundos) || totalSegundos < 0) {
+            resultadoDiv.textContent = "Por favor, ingresa un numero valido.";
+            resultadoDiv.className = "error";
+            return;
+        }
+
+        let horas = Math.floor(totalSegundos / 3600);
+        let minutos = Math.floor((totalSegundos % 3600) / 60);
+        let segundos = totalSegundos % 60;
+        
+        resultadoDiv.textContent = totalSegundos + " segundos corresponden a " + horas + "h, " + minutos + "m y " + segundos + " s";
+        resultadoDiv.className = "";
+    }
+</script>
+
+</body>
+</html>
